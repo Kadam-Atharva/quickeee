@@ -4,6 +4,11 @@
 
 > **Made with ❤ by Atharva Kadam** — rendered persistently in a fixed bar at the bottom of every screen.
 
+## Live Demo & Walkthrough Video
+
+- **Live App (Vercel):** [https://stride-ten-teal.vercel.app/](https://stride-ten-teal.vercel.app/)
+- **Walkthrough Video (Google Drive):** [Watch full flow recording](https://drive.google.com/file/d/1z2hPvdZarulBDfYjLaYAzeE91i0tYh-v/view?usp=sharing)
+
 ---
 
 ## End-to-End Shopping Workflow
@@ -218,9 +223,9 @@ quickeee/
 
 ---
 
-## Remaining Manual Submission Tasks
+## Submission Deliverables
 
-- [ ] Push `quickeee` to a **public GitHub repository**
-- [ ] Deploy on **Vercel** and add the live URL
-- [ ] Record a **1–2 minute walkthrough video** from listing to success (include one edge case like `fail@upi` or coupon switching)
-- [ ] Capture **mobile (360px) and desktop (1440px) screenshots** of all 5 screens
+- [x] **Public GitHub repository:** [https://github.com/Kadam-Atharva/quickeee](https://github.com/Kadam-Atharva/quickeee)
+- [x] **Live deployment (Vercel):** [https://stride-ten-teal.vercel.app/](https://stride-ten-teal.vercel.app/)
+- [x] **Walkthrough video (Google Drive):** [Watch full flow recording](https://drive.google.com/file/d/1z2hPvdZarulBDfYjLaYAzeE91i0tYh-v/view?usp=sharing)
+- [ ] **Screenshots:** capture mobile (`360px`) and desktop (`1440px`) screenshots of all 5 screens before sending the reply
