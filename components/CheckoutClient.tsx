@@ -392,7 +392,7 @@ export function CheckoutClient() {
     <>
       <Header />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-36 sm:px-6 sm:pt-7 lg:pb-14">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 px-4 pt-5 pb-36 focus:outline-none sm:px-6 sm:pt-7 lg:pb-14">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
           <FlowProgress activeStep={4} />
           <span className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">

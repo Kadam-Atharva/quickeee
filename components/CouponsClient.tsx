@@ -143,7 +143,7 @@ export function CouponsClient() {
     <>
       <Header />
 
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-5 pb-16 sm:px-6 sm:pt-7">
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-4xl flex-1 px-4 pt-5 pb-16 focus:outline-none sm:px-6 sm:pt-7">
         {/* Flow Progress */}
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-4">
           <FlowProgress activeStep={3} />

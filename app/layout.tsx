@@ -43,6 +43,12 @@ export default function RootLayout({
       className={`${bricolage.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-canvas text-ink font-sans selection:bg-accent/20 selection:text-ink">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-canvas focus:shadow-xl"
+        >
+          Skip to main content
+        </a>
         <StoreProvider>
           <div className="flex min-h-screen flex-col pb-12">
             {children}
