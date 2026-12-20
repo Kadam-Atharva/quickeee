@@ -19,15 +19,19 @@
 | :---: | :---: |
 | ![Desktop Product Listing](docs/screenshots/desktop-01-listing.jpg) | ![Desktop Bag](docs/screenshots/desktop-02-bag.jpg) |
 
-| 04 · Checkout & Payment | 05 · Payment Success |
+| 03 · Coupons | 04 · Checkout & Payment |
 | :---: | :---: |
-| ![Desktop Checkout](docs/screenshots/desktop-04-checkout.jpg) | ![Desktop Payment Success](docs/screenshots/desktop-05-success.jpg) |
+| ![Desktop Coupons](docs/screenshots/desktop-03-coupons.jpg) | ![Desktop Checkout](docs/screenshots/desktop-04-checkout.jpg) |
+
+| 05 · Payment Success |
+| :---: |
+| ![Desktop Payment Success](docs/screenshots/desktop-05-success.jpg) |
 
 ### Mobile
 
-| 01 · Listing | 02 · Bag | 04 · Checkout | 05 · Success |
-| :---: | :---: | :---: | :---: |
-| ![Mobile Listing](docs/screenshots/mobile-01-listing.jpg) | ![Mobile Bag](docs/screenshots/mobile-02-bag.jpg) | ![Mobile Checkout](docs/screenshots/mobile-04-checkout.jpg) | ![Mobile Success](docs/screenshots/mobile-05-success.jpg) |
+| 01 · Listing | 02 · Bag | 03 · Coupons | 04 · Checkout | 05 · Success |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Mobile Listing](docs/screenshots/mobile-01-listing.jpg) | ![Mobile Bag](docs/screenshots/mobile-02-bag.jpg) | ![Mobile Coupons](docs/screenshots/mobile-03-coupons.jpg) | ![Mobile Checkout](docs/screenshots/mobile-04-checkout.jpg) | ![Mobile Success](docs/screenshots/mobile-05-success.jpg) |
 
 ---
 
@@ -248,3 +252,4 @@ quickeee/
 - [x] **Public GitHub repository:** [https://github.com/Kadam-Atharva/quickeee](https://github.com/Kadam-Atharva/quickeee)
 - [x] **Live deployment (Vercel):** [https://stride-ten-teal.vercel.app/](https://stride-ten-teal.vercel.app/)
 - [x] **Walkthrough video (Google Drive):** [Watch full flow recording](https://drive.google.com/file/d/1z2hPvdZarulBDfYjLaYAzeE91i0tYh-v/view?usp=sharing)
+- [x] **Screenshots (Desktop & Mobile):** all 5 screens (`01`–`05`) in [`docs/screenshots/`](docs/screenshots/)
