@@ -248,4 +248,3 @@ quickeee/
 - [x] **Public GitHub repository:** [https://github.com/Kadam-Atharva/quickeee](https://github.com/Kadam-Atharva/quickeee)
 - [x] **Live deployment (Vercel):** [https://stride-ten-teal.vercel.app/](https://stride-ten-teal.vercel.app/)
 - [x] **Walkthrough video (Google Drive):** [Watch full flow recording](https://drive.google.com/file/d/1z2hPvdZarulBDfYjLaYAzeE91i0tYh-v/view?usp=sharing)
-- [x] **Screenshots (Desktop & Mobile):** added for Screens 01, 02, 04, and 05 in [`docs/screenshots/`](docs/screenshots/) *(add Screen 03 · Coupons screenshots whenever ready)*
