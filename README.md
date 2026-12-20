@@ -11,6 +11,26 @@
 
 ---
 
+## Screenshots
+
+### Desktop (`1440px`)
+
+| 01 · Product Listing | 02 · Bag |
+| :---: | :---: |
+| ![Desktop Product Listing](docs/screenshots/desktop-01-listing.jpg) | ![Desktop Bag](docs/screenshots/desktop-02-bag.jpg) |
+
+| 04 · Checkout & Payment | 05 · Payment Success |
+| :---: | :---: |
+| ![Desktop Checkout](docs/screenshots/desktop-04-checkout.jpg) | ![Desktop Payment Success](docs/screenshots/desktop-05-success.jpg) |
+
+### Mobile
+
+| 01 · Listing | 02 · Bag | 04 · Checkout | 05 · Success |
+| :---: | :---: | :---: | :---: |
+| ![Mobile Listing](docs/screenshots/mobile-01-listing.jpg) | ![Mobile Bag](docs/screenshots/mobile-02-bag.jpg) | ![Mobile Checkout](docs/screenshots/mobile-04-checkout.jpg) | ![Mobile Success](docs/screenshots/mobile-05-success.jpg) |
+
+---
+
 ## End-to-End Shopping Workflow
 
 ```mermaid
@@ -228,4 +248,4 @@ quickeee/
 - [x] **Public GitHub repository:** [https://github.com/Kadam-Atharva/quickeee](https://github.com/Kadam-Atharva/quickeee)
 - [x] **Live deployment (Vercel):** [https://stride-ten-teal.vercel.app/](https://stride-ten-teal.vercel.app/)
 - [x] **Walkthrough video (Google Drive):** [Watch full flow recording](https://drive.google.com/file/d/1z2hPvdZarulBDfYjLaYAzeE91i0tYh-v/view?usp=sharing)
-- [ ] **Screenshots:** capture mobile (`360px`) and desktop (`1440px`) screenshots of all 5 screens before sending the reply
+- [x] **Screenshots (Desktop & Mobile):** added for Screens 01, 02, 04, and 05 in [`docs/screenshots/`](docs/screenshots/) *(add Screen 03 · Coupons screenshots whenever ready)*
