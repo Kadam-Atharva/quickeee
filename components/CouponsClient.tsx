@@ -209,7 +209,7 @@ export function CouponsClient() {
                 placeholder="e.g. FIRST200 or STRIDE15"
                 aria-invalid={Boolean(errorMessage)}
                 aria-describedby={errorMessage ? "coupon-error-msg" : undefined}
-                className={`h-12 flex-1 rounded-xl border bg-canvas px-4 font-mono text-sm font-semibold tracking-wider uppercase text-ink placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-muted transition-colors focus:outline-none ${
+                className={`h-12 w-full rounded-xl border bg-canvas px-4 font-mono text-sm font-semibold tracking-wider uppercase text-ink placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-muted transition-colors focus:outline-none sm:flex-1 ${
                   errorMessage
                     ? "border-accent focus:border-accent"
                     : "border-border-subtle focus:border-ink"
