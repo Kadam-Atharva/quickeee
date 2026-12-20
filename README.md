@@ -2,7 +2,7 @@
 
 **STRIDE.** is a 5-screen e-commerce shopping flow for an independent Indian sneaker & urban footwear drop store, built strictly with **Next.js 16 (App Router), React 19, TypeScript, and Tailwind CSS v4** — zero extra UI libraries, zero backend, and 100% mocked payments.
 
-> **Made with ❤ by Atharva Kadam** — rendered persistently in a fixed bar at the bottom of every screen.
+> **Made with ❤ by Atharva Kadam**
 
 ## Live Demo & Walkthrough Video
 
