@@ -184,10 +184,77 @@ body {
   .animate-bag-bump,
   .animate-heart-pop,
   .animate-card-rise,
-  .animate-sheet-up {
+  .animate-sheet-up,
+  .animate-check-ring,
+  .animate-check-draw,
+  .animate-confetti {
     animation: none !important;
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Screen 5 success checkmark stroke-draw & tasteful bursts */
+@keyframes check-ring-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes check-draw {
+  0% {
+    stroke-dashoffset: 38;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes confetti-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -48px)) scale(1) rotate(var(--rot, 160deg));
+  }
+}
+
+.animate-check-ring {
+  animation: check-ring-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 38;
+  stroke-dashoffset: 38;
+  animation: check-draw 460ms 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confetti-float 1100ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
   }
 }
