@@ -71,6 +71,18 @@ function ToastItem({
             {toast.actionLabel}
           </Link>
         )}
+        {toast.actionLabel && !toast.actionHref && toast.onAction && (
+          <button
+            type="button"
+            onClick={() => {
+              toast.onAction?.();
+              onDismiss(toast.id);
+            }}
+            className="mt-2 inline-flex text-xs font-semibold text-accent underline underline-offset-4 hover:text-white"
+          >
+            {toast.actionLabel}
+          </button>
+        )}
       </div>
       <button
         type="button"

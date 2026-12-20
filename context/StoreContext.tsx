@@ -116,9 +116,12 @@ interface StoreContextValue {
   toasts: ToastMessage[];
   addToCart: (productId: string, colorwayId: string, size: ShoeSize, quantity?: number) => void;
   updateQuantity: (itemKey: string, delta: number) => void;
+  changeCartItemVariant: (oldKey: string, newColorwayId: string, newSize: ShoeSize) => void;
+  restoreCartItem: (item: CartItem, index?: number) => void;
   removeFromCart: (itemKey: string) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
+  moveToWishlist: (itemKey: string) => void;
   isWishlisted: (productId: string) => boolean;
   applyCouponCode: (code: string) => { ok: boolean; error?: string };
   removeCoupon: () => void;
@@ -237,12 +240,135 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  const removeFromCart = useCallback((itemKey: string) => {
-    updateStorage((prev) => ({
-      ...prev,
-      cartItems: prev.cartItems.filter((item) => item.key !== itemKey),
-    }));
+  const restoreCartItem = useCallback((item: CartItem, index?: number) => {
+    updateStorage((prev) => {
+      const existingIdx = prev.cartItems.findIndex((entry) => entry.key === item.key);
+      if (existingIdx >= 0) {
+        const nextItems = [...prev.cartItems];
+        nextItems[existingIdx] = {
+          ...nextItems[existingIdx],
+          quantity: Math.min(10, nextItems[existingIdx].quantity + item.quantity),
+        };
+        return { ...prev, cartItems: nextItems };
+      }
+      const nextItems = [...prev.cartItems];
+      const safeIndex =
+        typeof index === "number" && index >= 0 && index <= nextItems.length
+          ? index
+          : nextItems.length;
+      nextItems.splice(safeIndex, 0, item);
+      return { ...prev, cartItems: nextItems };
+    });
+    setBagBumpCount((count) => count + 1);
   }, []);
+
+  const changeCartItemVariant = useCallback(
+    (oldKey: string, newColorwayId: string, newSize: ShoeSize) => {
+      const snapshot = readStorage().cartItems;
+      const oldItem = snapshot.find((item) => item.key === oldKey);
+      if (!oldItem) return;
+
+      const product = PRODUCTS_BY_ID.get(oldItem.productId);
+      if (!product) return;
+
+      const newColor =
+        product.colorways.find((c) => c.id === newColorwayId) ?? product.colorways[0];
+      const newKey = makeCartKey(oldItem.productId, newColor.id, newSize);
+
+      if (newKey === oldKey) return;
+
+      const mergedIntoExisting = snapshot.some((item) => item.key === newKey);
+
+      updateStorage((prev) => {
+        const source = prev.cartItems.find((item) => item.key === oldKey);
+        if (!source) return prev;
+
+        const targetIndex = prev.cartItems.findIndex((item) => item.key === newKey);
+        if (targetIndex >= 0) {
+          const nextItems = prev.cartItems
+            .filter((item) => item.key !== oldKey)
+            .map((item) =>
+              item.key === newKey
+                ? { ...item, quantity: Math.min(10, item.quantity + source.quantity) }
+                : item
+            );
+          return { ...prev, cartItems: nextItems };
+        }
+
+        return {
+          ...prev,
+          cartItems: prev.cartItems.map((item) =>
+            item.key === oldKey
+              ? { ...item, key: newKey, colorwayId: newColor.id, size: newSize }
+              : item
+          ),
+        };
+      });
+
+      pushToast({
+        message: mergedIntoExisting ? "Merged matching pairs" : "Variant updated",
+        description: `${product.name} · ${newColor.name} · ${newSize}`,
+        tone: "success",
+      });
+    },
+    [pushToast]
+  );
+
+  const removeFromCart = useCallback(
+    (itemKey: string) => {
+      const snapshot = readStorage().cartItems;
+      const idx = snapshot.findIndex((item) => item.key === itemKey);
+      if (idx < 0) return;
+      const removed = snapshot[idx];
+      const product = PRODUCTS_BY_ID.get(removed.productId);
+
+      updateStorage((prev) => ({
+        ...prev,
+        cartItems: prev.cartItems.filter((item) => item.key !== itemKey),
+      }));
+
+      pushToast({
+        message: "Removed from bag",
+        description: product ? `${product.name} · ${removed.size}` : undefined,
+        actionLabel: "Undo",
+        tone: "default",
+        onAction: () => {
+          restoreCartItem(removed, idx);
+        },
+      });
+    },
+    [pushToast, restoreCartItem]
+  );
+
+  const moveToWishlist = useCallback(
+    (itemKey: string) => {
+      const snapshot = readStorage();
+      const idx = snapshot.cartItems.findIndex((item) => item.key === itemKey);
+      if (idx < 0) return;
+      const removed = snapshot.cartItems[idx];
+      const product = PRODUCTS_BY_ID.get(removed.productId);
+      const alreadySaved = snapshot.wishlistIds.includes(removed.productId);
+
+      updateStorage((prev) => ({
+        ...prev,
+        cartItems: prev.cartItems.filter((item) => item.key !== itemKey),
+        wishlistIds: alreadySaved
+          ? prev.wishlistIds
+          : [...prev.wishlistIds, removed.productId],
+      }));
+
+      pushToast({
+        message: alreadySaved ? "Moved back to wishlist" : "Saved to wishlist",
+        description: product ? `${product.name} · ${removed.size}` : undefined,
+        actionLabel: "Undo",
+        tone: "default",
+        onAction: () => {
+          restoreCartItem(removed, idx);
+        },
+      });
+    },
+    [pushToast, restoreCartItem]
+  );
 
   const clearCart = useCallback(() => {
     updateStorage((prev) => ({
@@ -314,9 +440,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toasts,
       addToCart,
       updateQuantity,
+      changeCartItemVariant,
+      restoreCartItem,
       removeFromCart,
       clearCart,
       toggleWishlist,
+      moveToWishlist,
       isWishlisted,
       applyCouponCode,
       removeCoupon,
@@ -333,9 +462,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       toasts,
       addToCart,
       updateQuantity,
+      changeCartItemVariant,
+      restoreCartItem,
       removeFromCart,
       clearCart,
       toggleWishlist,
+      moveToWishlist,
       isWishlisted,
       applyCouponCode,
       removeCoupon,

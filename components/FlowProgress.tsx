@@ -23,7 +23,7 @@ export function FlowProgress({ activeStep }: FlowProgressProps) {
         const stepNumber = index + 1;
         const isActive = stepNumber === activeStep;
         const isCompleted = stepNumber < activeStep;
-        const isClickable = stepNumber <= 2;
+        const isClickable = stepNumber <= 3;
 
         const pillClasses = isActive
           ? "bg-ink text-canvas border-ink"

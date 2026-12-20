@@ -10,21 +10,30 @@ import type { Product, ShoeSize } from "@/types/store";
 interface VariantSheetProps {
   product: Product | null;
   initialColorwayId?: string;
+  initialSize?: ShoeSize | null;
+  mode?: "add" | "edit";
+  onConfirm?: (colorwayId: string, size: ShoeSize) => void;
   onClose: () => void;
 }
 
 export function VariantSheet({
   product,
   initialColorwayId,
+  initialSize = null,
+  mode = "add",
+  onConfirm,
   onClose,
 }: VariantSheetProps) {
   if (!product) return null;
 
   return (
     <VariantSheetContent
-      key={`${product.id}__${initialColorwayId ?? product.colorways[0].id}`}
+      key={`${mode}__${product.id}__${initialColorwayId ?? product.colorways[0].id}__${initialSize ?? "none"}`}
       product={product}
       initialColorwayId={initialColorwayId}
+      initialSize={initialSize}
+      mode={mode}
+      onConfirm={onConfirm}
       onClose={onClose}
     />
   );
@@ -33,17 +42,23 @@ export function VariantSheet({
 function VariantSheetContent({
   product,
   initialColorwayId,
+  initialSize,
+  mode,
+  onConfirm,
   onClose,
 }: {
   product: Product;
   initialColorwayId?: string;
+  initialSize: ShoeSize | null;
+  mode: "add" | "edit";
+  onConfirm?: (colorwayId: string, size: ShoeSize) => void;
   onClose: () => void;
 }) {
   const { addToCart } = useStore();
   const [selectedColorId, setSelectedColorId] = useState(
     initialColorwayId ?? product.colorways[0].id
   );
-  const [selectedSize, setSelectedSize] = useState<ShoeSize | null>(null);
+  const [selectedSize, setSelectedSize] = useState<ShoeSize | null>(initialSize);
   const [sizeError, setSizeError] = useState<string | null>(null);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -99,10 +114,16 @@ function VariantSheetContent({
 
   const handleAdd = () => {
     if (!selectedSize) {
-      setSizeError("Please pick a UK size before adding this pair to your bag.");
+      setSizeError("Please pick a UK size before continuing.");
       return;
     }
     setSizeError(null);
+    if (mode === "edit" && onConfirm) {
+      onConfirm(activeColorway.id, selectedSize);
+      setAddedFeedback(true);
+      setTimeout(() => onClose(), 220);
+      return;
+    }
     addToCart(product.id, activeColorway.id, selectedSize, 1);
     setAddedFeedback(true);
     setTimeout(() => {
@@ -319,8 +340,10 @@ function VariantSheetContent({
             {addedFeedback ? (
               <>
                 <CheckIcon className="h-4 w-4" />
-                <span>Added to bag</span>
+                <span>{mode === "edit" ? "Variant updated" : "Added to bag"}</span>
               </>
+            ) : mode === "edit" ? (
+              <span>Update variant</span>
             ) : (
               <span>
                 Add to bag ·{" "}
