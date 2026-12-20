@@ -154,7 +154,7 @@ interface StoreContextValue {
   changeCartItemVariant: (oldKey: string, newColorwayId: string, newSize: ShoeSize) => void;
   restoreCartItem: (item: CartItem, index?: number) => void;
   removeFromCart: (itemKey: string) => void;
-  clearCart: () => void;
+  clearCart: (withUndo?: boolean) => void;
   toggleWishlist: (productId: string) => void;
   moveToWishlist: (itemKey: string) => void;
   isWishlisted: (productId: string) => boolean;
@@ -409,13 +409,38 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [pushToast, restoreCartItem]
   );
 
-  const clearCart = useCallback(() => {
-    updateStorage((prev) => ({
-      ...prev,
-      cartItems: [],
-      appliedCouponCode: null,
-    }));
-  }, []);
+  const clearCart = useCallback(
+    (withUndo = false) => {
+      const prevSnapshot = readStorage();
+      const hadItems = prevSnapshot.cartItems.length > 0;
+      const savedItems = prevSnapshot.cartItems;
+      const savedCoupon = prevSnapshot.appliedCouponCode;
+
+      updateStorage((prev) => ({
+        ...prev,
+        cartItems: [],
+        appliedCouponCode: null,
+      }));
+
+      if (withUndo && hadItems) {
+        pushToast({
+          message: "Bag cleared",
+          description: `${savedItems.length} ${savedItems.length === 1 ? "line" : "lines"} removed`,
+          actionLabel: "Undo",
+          tone: "default",
+          onAction: () => {
+            updateStorage((prev) => ({
+              ...prev,
+              cartItems: savedItems,
+              appliedCouponCode: savedCoupon,
+            }));
+            setBagBumpCount((count) => count + 1);
+          },
+        });
+      }
+    },
+    [pushToast]
+  );
 
   const toggleWishlist = useCallback(
     (productId: string) => {

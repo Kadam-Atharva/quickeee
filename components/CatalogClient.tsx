@@ -11,6 +11,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductSkeleton } from "@/components/ProductSkeleton";
 import { VariantSheet } from "@/components/VariantSheet";
 import { EmptyState } from "@/components/EmptyState";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import type {
   PriceRangeFilter,
   Product,
@@ -292,6 +293,8 @@ export function CatalogClient() {
         initialColorwayId={activeColorwayId}
         onClose={() => setActiveProduct(null)}
       />
+
+      <ScrollToTop />
     </>
   );
 }

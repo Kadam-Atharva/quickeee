@@ -113,8 +113,10 @@ export function Header({
 
           <Link
             href="/bag"
-            aria-label={`Shopping bag with ${displayBagCount} ${displayBagCount === 1 ? "item" : "items"}`}
-            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-ink px-4 text-xs font-semibold text-canvas transition-colors hover:bg-ink/90 sm:text-sm"
+            aria-label={`Shopping bag with ${displayBagCount} ${displayBagCount === 1 ? "item" : "items"}${
+              displayBagCount > 0 ? `, total ${formatINR(pricing.amountPayable)}` : ""
+            }`}
+            className="relative inline-flex h-11 items-center gap-2 rounded-full bg-ink px-3.5 text-xs font-semibold text-canvas transition-colors hover:bg-ink/90 sm:px-4 sm:text-sm"
           >
             <BagIcon className="h-[18px] w-[18px]" />
             <span className="hidden sm:inline">Bag</span>
@@ -126,6 +128,11 @@ export function Header({
             >
               {displayBagCount}
             </span>
+            {displayBagCount > 0 && (
+              <span className="hidden border-l border-canvas/25 pl-2 font-mono text-xs font-semibold tabular-nums text-canvas md:inline">
+                {formatINR(pricing.amountPayable)}
+              </span>
+            )}
           </Link>
         </div>
       </div>

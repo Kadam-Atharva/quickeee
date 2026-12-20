@@ -35,6 +35,7 @@ export function BagClient() {
     moveToWishlist,
     removeCoupon,
     addToCart,
+    clearCart,
   } = useStore();
 
   const [editingEntry, setEditingEntry] = useState<{
@@ -193,12 +194,23 @@ export function BagClient() {
                   Tap any variant pill to swap size or colorway · Swipe left on a card to remove
                 </p>
               </div>
-              <Link
-                href="/"
-                className="text-xs font-semibold text-accent underline underline-offset-4 hover:text-accent-dark sm:text-sm"
-              >
-                Continue shopping
-              </Link>
+              <div className="flex items-center gap-4">
+                {cartItems.length >= 2 && (
+                  <button
+                    type="button"
+                    onClick={() => clearCart(true)}
+                    className="text-xs font-medium text-ink-muted underline underline-offset-4 transition-colors hover:text-accent sm:text-sm"
+                  >
+                    Clear bag
+                  </button>
+                )}
+                <Link
+                  href="/"
+                  className="text-xs font-semibold text-accent underline underline-offset-4 hover:text-accent-dark sm:text-sm"
+                >
+                  Continue shopping
+                </Link>
+              </div>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
