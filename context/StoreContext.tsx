@@ -11,11 +11,15 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import { COUPONS_BY_CODE } from "@/data/coupons";
+import { INITIAL_ADDRESSES } from "@/data/checkout";
 import { PRODUCTS_BY_ID } from "@/data/products";
 import { calculatePriceBreakdown } from "@/lib/pricing";
 import type {
   CartItem,
   Coupon,
+  DeliveryAddress,
+  OrderRecord,
+  PaymentMethodType,
   PriceBreakdown,
   ShoeSize,
   ToastMessage,
@@ -27,17 +31,27 @@ interface PersistedState {
   cartItems: CartItem[];
   wishlistIds: string[];
   appliedCouponCode: string | null;
+  addresses: DeliveryAddress[];
+  selectedAddressId: string;
+  lastPaymentMethod: PaymentMethodType;
+  latestOrder: OrderRecord | null;
 }
 
 const EMPTY_STATE: PersistedState = {
   cartItems: [],
   wishlistIds: [],
   appliedCouponCode: null,
+  addresses: INITIAL_ADDRESSES,
+  selectedAddressId: INITIAL_ADDRESSES[0].id,
+  lastPaymentMethod: "upi",
+  latestOrder: null,
 };
 
 let memoryState: PersistedState = EMPTY_STATE;
 let hasLoadedFromStorage = false;
 const listeners = new Set<() => void>();
+
+const VALID_METHODS: PaymentMethodType[] = ["upi", "card", "netbanking", "cod"];
 
 function readStorage(): PersistedState {
   if (typeof window === "undefined") return EMPTY_STATE;
@@ -47,6 +61,16 @@ function readStorage(): PersistedState {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
+      const validAddresses =
+        Array.isArray(parsed.addresses) && parsed.addresses.length > 0
+          ? parsed.addresses
+          : INITIAL_ADDRESSES;
+      const validSelectedId = validAddresses.some(
+        (addr) => addr.id === parsed.selectedAddressId
+      )
+        ? (parsed.selectedAddressId as string)
+        : validAddresses[0].id;
+
       memoryState = {
         cartItems: Array.isArray(parsed.cartItems)
           ? parsed.cartItems.filter(
@@ -61,6 +85,13 @@ function readStorage(): PersistedState {
           COUPONS_BY_CODE.has(parsed.appliedCouponCode.toUpperCase())
             ? parsed.appliedCouponCode.toUpperCase()
             : null,
+        addresses: validAddresses,
+        selectedAddressId: validSelectedId,
+        lastPaymentMethod:
+          parsed.lastPaymentMethod && VALID_METHODS.includes(parsed.lastPaymentMethod)
+            ? parsed.lastPaymentMethod
+            : "upi",
+        latestOrder: parsed.latestOrder ?? null,
       };
     }
   } catch {
@@ -111,6 +142,10 @@ interface StoreContextValue {
   wishlistIds: string[];
   appliedCoupon: Coupon | null;
   pricing: PriceBreakdown;
+  addresses: DeliveryAddress[];
+  selectedAddressId: string;
+  lastPaymentMethod: PaymentMethodType;
+  latestOrder: OrderRecord | null;
   isHydrated: boolean;
   bagBumpCount: number;
   toasts: ToastMessage[];
@@ -125,6 +160,10 @@ interface StoreContextValue {
   isWishlisted: (productId: string) => boolean;
   applyCouponCode: (code: string) => { ok: boolean; error?: string };
   removeCoupon: () => void;
+  addAddress: (address: Omit<DeliveryAddress, "id">) => DeliveryAddress;
+  selectAddress: (addressId: string) => void;
+  setLastPaymentMethod: (method: PaymentMethodType) => void;
+  saveOrder: (order: OrderRecord) => void;
   pushToast: (toast: Omit<ToastMessage, "id">) => void;
   dismissToast: (id: string) => void;
 }
@@ -429,12 +468,56 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateStorage((prev) => ({ ...prev, appliedCouponCode: null }));
   }, []);
 
+  const addAddress = useCallback((address: Omit<DeliveryAddress, "id">): DeliveryAddress => {
+    const created: DeliveryAddress = {
+      ...address,
+      id: `addr-${Date.now()}`,
+    };
+    updateStorage((prev) => ({
+      ...prev,
+      addresses: [created, ...prev.addresses],
+      selectedAddressId: created.id,
+    }));
+    pushToast({
+      message: "Delivery address added",
+      description: `${created.label} · ${created.city} ${created.pincode}`,
+      tone: "success",
+    });
+    return created;
+  }, [pushToast]);
+
+  const selectAddress = useCallback((addressId: string) => {
+    updateStorage((prev) => ({
+      ...prev,
+      selectedAddressId: addressId,
+    }));
+  }, []);
+
+  const setLastPaymentMethod = useCallback((method: PaymentMethodType) => {
+    updateStorage((prev) => ({
+      ...prev,
+      lastPaymentMethod: method,
+    }));
+  }, []);
+
+  const saveOrder = useCallback((order: OrderRecord) => {
+    updateStorage((prev) => ({
+      ...prev,
+      latestOrder: order,
+      lastPaymentMethod: order.paymentMethodType,
+    }));
+  }, []);
+
   const value = useMemo<StoreContextValue>(
     () => ({
       cartItems: storeState.cartItems,
       wishlistIds: storeState.wishlistIds,
       appliedCoupon,
       pricing,
+      addresses: storeState.addresses,
+      selectedAddressId: storeState.selectedAddressId,
+      lastPaymentMethod: storeState.lastPaymentMethod,
+      latestOrder: storeState.latestOrder,
       isHydrated,
       bagBumpCount,
       toasts,
@@ -449,12 +532,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       isWishlisted,
       applyCouponCode,
       removeCoupon,
+      addAddress,
+      selectAddress,
+      setLastPaymentMethod,
+      saveOrder,
       pushToast,
       dismissToast,
     }),
     [
       storeState.cartItems,
       storeState.wishlistIds,
+      storeState.addresses,
+      storeState.selectedAddressId,
+      storeState.lastPaymentMethod,
+      storeState.latestOrder,
       appliedCoupon,
       pricing,
       isHydrated,
@@ -471,6 +562,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       isWishlisted,
       applyCouponCode,
       removeCoupon,
+      addAddress,
+      selectAddress,
+      setLastPaymentMethod,
+      saveOrder,
       pushToast,
       dismissToast,
     ]

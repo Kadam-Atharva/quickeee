@@ -96,3 +96,61 @@ export interface ToastMessage {
   tone?: "default" | "success" | "error";
   onAction?: () => void;
 }
+
+export interface DeliveryAddress {
+  id: string;
+  label: "Home" | "Work" | "Other";
+  fullName: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state: string;
+  pincode: string;
+}
+
+export interface DeliverySlot {
+  id: string;
+  title: string;
+  window: string;
+  etaText: string;
+  badge?: string;
+}
+
+export type PaymentMethodType = "upi" | "card" | "netbanking" | "cod";
+
+export type CardBrand = "visa" | "mastercard" | "rupay" | "unknown";
+
+export interface SavedCardMock {
+  id: string;
+  bankName: string;
+  brand: Exclude<CardBrand, "unknown">;
+  last4: string;
+  expiry: string;
+  holderName: string;
+}
+
+export interface OrderItemSnapshot {
+  key: string;
+  productId: string;
+  name: string;
+  brand: string;
+  image: string;
+  colorwayName: string;
+  size: ShoeSize;
+  quantity: number;
+  unitPrice: number;
+  unitMrp: number;
+}
+
+export interface OrderRecord {
+  orderId: string;
+  placedAtIso: string;
+  paymentMethodType: PaymentMethodType;
+  paymentMethodLabel: string;
+  address: DeliveryAddress;
+  deliverySlot: DeliverySlot;
+  items: OrderItemSnapshot[];
+  breakdown: PriceBreakdown;
+  appliedCouponCode: string | null;
+}
